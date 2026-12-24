@@ -1,0 +1,5 @@
+fastapi>=0.168,<1
+uvicorn[standard]>=0.58,<1
+httpx>=0.29,<1
+# Left open on purpose: YouTube changes often and "./yourtube update" must be able to move it.
+yt-dlp[default]>=2026.12.12

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>YourTube</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/theme.js"></script>
+  <script src="/static/vendor/hls.min.js" defer></script>
+  <script src="/static/app.js" type="module"></script>
+</head>
+<body data-view="home">
+  <header class="bar">
+    <a class="brand" href="/" data-link><img src="/static/icon.svg" alt="" width="28" height="28">YourTube</a>
+    <form id="open-form" class="open-form" role="search">
+      <input id="open-input" type="text" inputmode="search" enterkeyhint="go" autocomplete="off" autocapitalize="off"
+        spellcheck="false" maxlength="2000" placeholder="Paste a YouTube link or search" aria-label="Paste a YouTube link or search">
+      <button type="submit">Go</button>
+    </form>
+    <p id="form-error" class="form-error" role="alert" hidden></p>
+    <p class="hint">Paste a link anywhere on this page and it opens right away.</p>
+    <fieldset class="theme">
+      <legend>Theme</legend>
+      <label><input type="radio" name="theme" value="light">Light</label>
+      <label><input type="radio" name="theme" value="dark">Dark</label>
+    </fieldset>
+  </header>
+
+  <main>
+    <section id="search-view" hidden>
+      <h1 id="search-title" class="search-title"></h1>
+      <div id="results" class="results"></div>
+      <p id="search-status" class="status" role="status"></p>
+      <button id="search-retry" class="quiet" type="button" hidden>Try again</button>
+      <div id="search-end" aria-hidden="true"></div>
+    </section>
+
+    <section id="watch-view" hidden>
+      <div class="stage">
+        <video id="player" controls playsinline autoplay></video>
+        <div id="player-overlay" class="overlay" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="player-message"></span>
+          <button id="player-retry" type="button" hidden>Try again</button>
+        </div>
+      </div>
+      <div class="details">
+        <h1 id="video-title"></h1>
+        <div class="facts">
+          <p><strong id="video-channel"></strong><span id="video-facts"></span></p>
+          <div class="actions">
+            <label id="quality-field" hidden>Quality <select id="quality"></select></label>
+            <a id="youtube-link" target="_blank" rel="noopener noreferrer">Open on YouTube</a>
+          </div>
+        </div>
+        <details id="description-box" hidden>
+          <summary>Description</summary>
+          <p id="video-description"></p>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

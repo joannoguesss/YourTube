@@ -1,0 +1,30 @@
+#!/bin/bash
+# Usage: ./yourtube            start on this computer only
+#        ./yourtube lan        also allow the local network, with a password
+#        ./yourtube password   change that password
+#        ./yourtube update     update yt-dlp and check that YouTube still works
+set -euo pipefail
+cd "$(dirname "$0")"
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+PYTHON=.venv/bin/python
+
+for tool in uv deno; do
+  if ! command -v "$tool" >/dev/null; then
+    echo "$tool is missing. Install it with: brew install $tool"
+    exit 1
+  fi
+done
+
+if [ ! -x "$PYTHON" ]; then
+  echo "Preparing YourTube for the first time..."
+  uv venv --quiet --python 3.13 .venv
+  uv pip install --quiet --python "$PYTHON" -r requirements.txt
+fi
+
+if [ "${1:-}" = "update" ]; then
+  uv pip install --python "$PYTHON" --upgrade "yt-dlp[default]"
+  echo "yt-dlp $("$PYTHON" -c 'import yt_dlp; print(yt_dlp.version.__version__)')"
+  exec "$PYTHON" -m server check
+fi
+
+exec "$PYTHON" -m server "$@"
