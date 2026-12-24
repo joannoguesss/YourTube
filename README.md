@@ -1,49 +1,50 @@
 # YourTube
 
-Pega un enlace de YouTube y se abre al momento, en tu propia página. También puedes buscar.
-No usa tu cuenta ni cookies, y no guarda los vídeos: solo pasan por la memoria mientras los ves.
+Paste a YouTube link and it opens right away, on your own page. You can also search.
+It does not use your account or cookies, and it does not save videos: they only pass through
+memory while you watch them.
 
-## Arrancar
+## Start
 
 ```bash
 ./yourtube
 ```
 
-Se abre en <http://localhost:8710>. Para pararlo, pulsa `Ctrl+C` en la terminal.
+It opens at <http://localhost:8710>. Press `Ctrl+C` in the terminal to stop it.
 
-## Si YouTube cambia algo y deja de funcionar
+## If YouTube changes something and it stops working
 
 ```bash
 ./yourtube update
 ```
 
-Actualiza yt-dlp y comprueba que YouTube responde. Después, vuelve a arrancar YourTube.
+This updates yt-dlp and checks that YouTube responds. Then start YourTube again.
 
-## Verlo en el iPhone u otro dispositivo de casa
+## Watch on your iPhone or another device at home
 
 ```bash
 ./yourtube lan
 ```
 
-La primera vez te pide que elijas una contraseña. Luego muestra la dirección que tienes que abrir
-en el otro dispositivo, que debe estar en la misma red wifi. Para cambiar la contraseña, usa
-`./yourtube password` y vuelve a arrancar.
+The first time, it asks you to choose a password. Then it shows the address to open on the other
+device, which must be on the same Wi-Fi network. To change the password, run
+`./yourtube password` and start YourTube again.
 
-- La contraseña se guarda cifrada en `.local/`, solo para tu usuario y fuera de git.
-- Viaja por tu wifi sin cifrar: no uses este modo en redes públicas ni repitas una contraseña importante.
-- Solo responde a direcciones de tu red local. No abras el puerto en el router.
+- Only a salted hash of the password is stored, in `.local/`, readable only by your user and kept out of git.
+- The password travels over your Wi-Fi unencrypted: do not use this mode on public networks, and do not reuse an important password.
+- It only answers addresses on your local network. Do not open the port on your router.
 
-## Qué no hace
+## What it does not do
 
-- No muestra tus recomendados, porque para eso haría falta tu cuenta.
-- No reproduce directos, vídeos privados, de pago, con DRM o con restricción de edad.
-- Como máximo, trae de YouTube dos vídeos a la vez y hasta 1080p.
+- It does not show your recommendations, because that would need your account.
+- It does not play live streams or private, paid, DRM-protected or age-restricted videos.
+- It fetches at most two videos from YouTube at a time, up to 1080p.
 
-## Cómo funciona
+## How it works
 
-yt-dlp localiza el vídeo y YourTube va pidiendo solo los trozos que necesitas (H.264 y AAC, sin
-convertir nada). Guarda los últimos en memoria, con un máximo de 192 MB. yt-dlp sí guarda en
-`~/.cache/yt-dlp` unos datos técnicos pequeños, nunca vídeo.
+yt-dlp locates the video and YourTube requests only the pieces you need (H.264 and AAC, with no
+conversion). It keeps the latest ones in memory, up to 192 MB. yt-dlp does store a little technical
+data in `~/.cache/yt-dlp`, but never video.
 
-Necesita macOS con `uv` y `deno` (`brew install uv deno`). Pruebas automáticas:
+It needs macOS with `uv` and `deno` (`brew install uv deno`). Run the automated tests with
 `.venv/bin/python -m unittest`.
